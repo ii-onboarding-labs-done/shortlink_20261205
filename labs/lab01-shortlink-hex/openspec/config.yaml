@@ -1,0 +1,45 @@
+schema: spec-driven
+
+context: |
+  Project: Short Link Service (учебный проект онбординга)
+  Tech stack: Kotlin, Spring Boot, Maven
+  Language level: Kotlin 2.x, JVM 21
+  Testing: JUnit 5, Spring Boot Test, MockMvc
+  API style: REST, JSON
+
+  Architecture: Hexagonal (Ports & Adapters)
+  - `domain/` is pure Kotlin: no framework, database, or HTTP imports.
+  - `application/` holds use cases and ports (interfaces).
+  - `adapter/` holds concrete implementations (web, persistence).
+  - Dependencies point inward: adapter → application → domain.
+  - New external dependency → new port in `application/` + new adapter.
+
+  Code style: Kotlin Coding Conventions, constructor injection.
+  DTOs separate from domain entities.
+  Error format: {"error": "..."} via @RestControllerAdvice.
+
+rules:
+  proposal:
+    - Include rollback plan
+    - Identify affected architectural layers (domain / application / adapter)
+    - State what is explicitly out of scope
+  specs:
+    - Use Given/When/Then format for scenarios
+    - Reference existing API contracts before inventing new ones
+  design:
+    - Reuse existing ports/adapters before introducing new abstractions
+    - Document alternative approaches considered for new adapters or ports
+    - If a new port is needed, specify its contract and which adapter will implement it
+  tasks:
+    - Break tasks into chunks of max 2 hours
+    - Add verification tasks for architecture constraints: domain purity, dependency direction
+    - End every task with a commit
+
+operations:
+  apply:
+    guidance:
+      - Run focused tests first (mvn test -Dtest.tags=labNN)
+      - Verify no framework imports in `domain/` before finishing
+  archive:
+    guidance:
+      - Summarize the archive outcome before finishing

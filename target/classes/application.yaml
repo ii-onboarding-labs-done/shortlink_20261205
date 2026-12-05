@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/shortlink}
+    username: ${DB_USER:shortlink}
+    password: ${DB_PASSWORD:shortlink}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+shortlink:
+  default-ttl-seconds: 31536000
+  max-url-length: 2048
+  allowed-schemes: [http, https]
+  ru-hosts: []
+  short-base-url: ${SHORT_BASE_URL:http://localhost:8080/}
+  code:
+    alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+    length: 7

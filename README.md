@@ -1,5 +1,5 @@
 Лаба выполнена на основе
-https://github.com/itslarin/ii_onboarding_labs/tree/main/labs/lab-shortlink-arch-261204/_lab
+https://github.com/ii-onboarding-labs/shortlink_20261205
 
 Использовались openspec + opencode, модель DeepSeek V4.1 Flash
 

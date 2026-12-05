@@ -1,0 +1,55 @@
+schema: spec-driven
+
+context: |
+  Architecture rules live in AGENTS.md — read it first; it is the source of truth.
+  Summary: Hexagonal/Clean/Onion, Kotlin 2.2+/Java 21+/Spring Boot 4.x, ArchUnit-enforced.
+  Layers: domain <- application <- adapter/config. No infrastructure package.
+
+rules:
+  proposal:
+    - "Explicitly state which layers are affected: domain / application / adapter / config."
+    - Identify affected ports (port.inbound, port.outbound) and whether new ports are required.
+    - State whether the change introduces or modifies a use case, if applicable.
+    - State whether domain events or counters are involved; for correctness-critical counters, describe how idempotency is ensured — otherwise state the acceptable tolerance.
+    - "State the delivery guarantee: at-least-once, exactly-once effect (idempotent consumer), or best-effort — and the mechanism used to achieve it."
+    - Identify ArchUnit rules that may need to be added or updated.
+    - Keep proposals brief.
+  specs:
+    - Use Given/When/Then format for scenarios.
+    - When the change touches the application layer, specify the use case interface (port.inbound) and its public method(s).
+    - When the change uses outbound ports, specify required port.outbound dependencies and their contracts.
+    - Specify domain events published, if any, and their payload.
+    - For correctness-critical counters, specify dimension, key, idempotency key, and storage/transport target; for approximate counters, state the acceptable tolerance.
+    - Reference existing patterns before inventing new ones.
+    - Do not propose changes that violate the dependency rule (domain <- application <- adapter/config).
+  design:
+    - Show the package placement of every new Kotlin class/data class.
+    - "For inbound-driven flows, show: adapter.inbound -> port.inbound -> usecase -> port.outbound -> adapter.outbound."
+    - "For internal application events, show: publishing usecase -> ApplicationEventPublisher -> @EventListener/@TransactionalEventListener handler -> port.outbound, if any."
+    - Omit outbound steps when the scenario does not use them.
+    - For event-driven parts, show the flow including transaction boundaries and idempotency points when relevant.
+    - Explicitly list ArchUnit rules that will guard the change.
+    - For counters, state whether correctness-critical (invariant/billing) or approximate/analytics. The increment always lives in application.usecase via port.outbound — never in domain.
+  tasks:
+    - "Split tasks by layer: domain, application (port + usecase), adapter.inbound, adapter.outbound, config."
+    - Every task must name the package and the Kotlin file/class(es) it creates or modifies.
+    - Never create a task that puts business logic in adapter or controller.
+    - For new external interaction, create the port task before the adapter task.
+    - For correctness-critical counters, create separate tasks for port.outbound, adapter.outbound, and idempotency handling.
+    - Include an ArchUnit verification task when the change affects layer boundaries.
+    - "Include test tasks per layer: domain unit tests, usecase tests with mocked port.outbound, adapter integration tests (Testcontainers)."
+
+operations:
+  apply:
+    guidance:
+      - "Before writing code, verify the dependency direction: no core import from adapter/config."
+      - Create port interfaces before their implementations.
+      - Prefer one public method per scenario; overloads or sync/async variants of the same scenario are acceptable.
+      - Do not put business rules in use case; keep them in domain.
+      - For correctness-critical counters, ensure idempotency by eventId is implemented in the adapter.
+      - Run ArchUnit tests after implementation.
+  archive:
+    guidance:
+      - Summarize which layers, ports, and adapters were added or changed.
+      - Confirm that no dependency-rule violations were introduced.
+      - Confirm that ArchUnit rules still pass and were updated if new packages were added.

@@ -1,4 +1,4 @@
-[lab.md](../../../../shortlink-arch/lab.md)# Architecture Rules — Hexagonal / Clean / Onion (Kotlin, Spring Boot 4.x)
+[lab.md](../../shortlink-arch/lab.md)# Architecture Rules — Hexagonal / Clean / Onion (Kotlin, Spring Boot 4.x)
 
 This project layers three complementary ideas:
 

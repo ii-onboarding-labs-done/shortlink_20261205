@@ -1,7 +1,8 @@
 Лаба выполнена на основе
 https://github.com/ii-onboarding-labs/shortlink_20261205
 
-Использовались openspec + opencode, модель DeepSeek V4.1 Flash
+Использовались openspec + opencode, модель DeepSeek V4.1 Flash. 
+Потрачено около 140 тыс. токенов (explore + propose + apply + archive + sync)
 
 - Фаза explore содержала много диалогов, связанных с выбором решений.
 - В фазе propose был зафиксирован только один выбор (в режиме диалога, до генерации артефактов) - персистентность через JPA или JDBC, артефакты propose, design, tasks не корректировались 
